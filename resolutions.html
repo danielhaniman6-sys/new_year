@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resolutions For You 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff1b8, #ffd6e8, #ffeaa7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: #ffffff;
+  width: 90%;
+  max-width: 420px;
+  padding: 28px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  animation: floatIn 1s ease;
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+h1 span {
+  color: #ff9f43;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff7e6;
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+li:hover {
+  transform: scale(1.02);
+}
+
+li.checked {
+  background: #eaffea;
+  text-decoration: line-through;
+  color: #6b6b6b;
+}
+
+.checkbox {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #ffb703;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+li.checked .checkbox {
+  background: #52b788;
+  border-color: #52b788;
+}
+
+.text {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* 🌼 Continue Button */
+.continue-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffd166, #ff9f43);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(255, 159, 67, 0.35);
+  transition: all 0.3s ease;
+}
+
+.continue-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(255, 159, 67, 0.45);
+}
+
+.continue-btn:active {
+  transform: scale(0.97);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Resolutions <span>For You</span> 💛</h1>
+
+  <ul>
+    <li onclick="toggleCheck(this)">
+      <div class="checkbox">✓</div>
+      <div class="text">Be kinder to yourself every single day</div>
+    </li>
+
+    <li onclick="toggleCheck(this)">
+      <div class="checkbox">✓</div>
+      <div class="text">Choose peace over overthinking</div>
+    </li>
+
+    <li onclick="toggleCheck(this)">
+      <div class="checkbox">✓</div>
+      <div class="text">Believe in your worth, even on hard days</div>
+    </li>
+
+    <li onclick="toggleCheck(this)">
+      <div class="checkbox">✓</div>
+      <div class="text">Do things that make your heart feel light</div>
+    </li>
+
+    <li onclick="toggleCheck(this)">
+      <div class="checkbox">✓</div>
+      <div class="text">Never forget how rare and special you are</div>
+    </li>
+  </ul>
+
+  <button class="continue-btn" onclick="goNext()">Continue →</button>
+
+  <div class="footer">✨ 2026 is for you ✨</div>
+</div>
+
+<script>
+function toggleCheck(item) {
+  item.classList.toggle("checked");
+}
+
+function goNext() {
+  
+  window.location.href = "things_i_wanna_say.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>💌 A Special New Year Letter</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", cursive;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.open-text {
+  position: fixed;
+  top: 40px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  animation: pulse 1.6s infinite;
+  z-index: 10;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.envelope {
+  position: relative;
+  width: 440px;
+  height: 270px;
+  background: linear-gradient(135deg, #ffd86f, #ffb347);
+  border-radius: 22px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* Envelope fade-out */
+.envelope.fade-out {
+  animation: disappear 1.4s ease forwards;
+}
+
+@keyframes disappear {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+  }
+}
+
+/* Flap */
+.flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ffdd00, #ff8800);
+  clip-path: polygon(0 0, 50% 62%, 100% 0);
+  transform-origin: top;
+}
+
+.envelope.open .flap {
+  animation: openFlap 1.4s ease forwards;
+}
+
+@keyframes openFlap {
+  to { transform: rotateX(180deg); }
+}
+
+/* Letter (hidden initially) */
+.letter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 80%) scale(0.8);
+  width: 520px;
+  max-width: 90%;
+  height: 580px;
+  background: linear-gradient(180deg, #ffffff, #fff1d6);
+  border-radius: 18px;
+  border: 4px solid #ff3b3b;
+  padding: 0 36px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  opacity: 0;
+  z-index: 3;
+}
+
+.show-letter {
+  animation: revealLetter 2.8s cubic-bezier(.17,.89,.32,1.49) forwards;
+}
+
+@keyframes revealLetter {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.letter-content {
+  opacity: 0;
+  animation: fadeIn 2s ease forwards;
+  animation-delay: 2.2s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+h1 {
+  text-align: center;
+  font-size: 38px;
+  margin-top: 30px;
+  background: linear-gradient(90deg, #ff4d6d, #ff9f1c, #ffd60a);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.9;
+  margin-top: 26px;
+  text-align: justify;
+  color: #333;
+}
+
+/* Continue button */
+.continue {
+  margin-top: 40px;
+  text-align: center;
+}
+
+button {
+  padding: 16px 52px;
+  font-size: 20px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ff4d6d, #ffb703);
+  color: #fff;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="open-text" id="openText">💌 Click to open the envelope</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1b4d6fa94b.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+</div>
+
+<div class="letter" id="letter">
+  <div class="letter-content">
+    <h1>✨ Happy New Year ✨</h1>
+
+    <p>
+      Hi Viji,
+      I hope so many beautiful things find their way to you, and that everything you wish for slowly comes true. May 2026 be lighter, kinder, and warmer to you in every way. I truly believe you will achieve all the dreams you’ve held in your heart so far.
+
+      Please be kind to yourself, Viji. Know your worth. You are genuinely one of the best people I have ever met in my entire life. I can say that today, and I’ll keep saying it forever—even a thousand times more.
+
+      I want you to realize just how rare you are, how special you truly are. I hope 2026 helps you see that clearly and believe it deeply. Thank you for coming into my life and making it so meaningful and special.
+
+      Here’s to the best year of your life.
+      Happy New Year, Viji 🌸💛
+    </p>
+
+    <div class="continue">
+      <button onclick="nextPage()">Continue ➡️</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const music = document.getElementById("bgMusic");
+const openText = document.getElementById("openText");
+
+envelope.addEventListener("click", () => {
+  envelope.classList.add("open");
+  envelope.classList.add("fade-out");
+  openText.style.display = "none";
+
+  music.play().catch(()=>{});
+
+  setTimeout(() => {
+    letter.classList.add("show-letter");
+  }, 700);
+});
+
+function nextPage() {
+  window.location.href = "resolutions.html";
+}
+</script>
+
+</body>
+</html>
